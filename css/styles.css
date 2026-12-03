@@ -1,136 +1,578 @@
-body {
-  background-color: #1e1e2e;
-  color: #e0e0e0;
-  font-family: "Nunito Sans", sans-serif;
-  line-height: 1.5;
-}
+/* ==========================================================
+   CV de Kevin Osvaldo Soto Ortiz
+   Paleta: azul marino de rack, azul de cable de red y ámbar
+   de LED de enlace. Títulos en Archivo extendido, texto en
+   Nunito Sans.
+   ========================================================== */
 
-.highlight {
-  font-weight: bold;
+:root {
+  --ink: #14213d;
+  --ink-soft: #4a5a70;
+  --page: #f2f5f8;
+  --surface: #ffffff;
+  --line: #d5dde6;
+  --cable: #0a7ea4;
+  --cable-dark: #075f7c;
+  --led: #f2a900;
+
+  --font-display: "Archivo", "Arial Narrow", sans-serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+
+  --label-width: 12rem;
+  --content-max: 68rem;
 }
 
 * {
   box-sizing: border-box;
 }
 
-section {
-  padding: 50px;
-  margin-bottom: 12px;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
 }
 
-main {
- max-width: 720px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  max-width: 720px;
- gap: 1.5rem;
-}
-
-#foto {
-  width: 170px;
-  border-radius: 25%;
-  border: 3px solid #FFCCD5;
-}
-
-.icon { font-size: 1.4rem; width: 44px; height: 44px; display: grid; place-items: center; background: var(--bg); border-radius: 10px; flex-shrink: 0; }
-
-.footer { background: var(--primary); color: #fff; padding: 60px 0 24px; }
-.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-.footer h2 { font-size: 1.8rem; }
-.footer p { color: #c9d6ea; }
-.credits { text-align: center; margin-top: 40px; font-size: .85rem; color: #9fb3d1 !important; }
-
-@media (max-width: 860px) {
-  .hero-inner, .grid-3 { grid-template-columns: 1fr; }
-  .hero-photo { order: -1; }
-  .hero-photo img { max-width: 200px; }
-  .navbar ul { gap: 14px; overflow-x: auto; }
-  .navbar ul a { font-size: .9rem; }
-}
-
-@media (max-width: 560px) {
-  .brand { display: none; }
-  .nav-inner { justify-content: center; }
-  .section { padding: 56px 0; }
+body {
+  margin: 0;
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 
 img {
   max-width: 100%;
 }
 
-.row {
+a {
+  color: var(--cable-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--led);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* ---------- Encabezado ---------- */
+
+header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "photo status"
+    "photo name"
+    "photo role"
+    "nav nav";
+  column-gap: 2rem;
+  align-items: end;
+  padding: 3.5rem max(1.5rem, calc((100% - var(--content-max)) / 2)) 0;
+  background-color: var(--ink);
+  color: #ffffff;
+}
+
+#foto {
+  grid-area: photo;
+  display: block;
+  align-self: center;
+  width: 9.5rem;
+  height: 9.5rem;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  border: 3px solid var(--cable);
+  background-color: var(--cable-dark);
+}
+
+.top-bar {
+  grid-area: status;
+}
+
+.top-bar .highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* LED de enlace: parpadea dos veces al cargar y se queda encendido */
+.top-bar .highlight::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--led);
+  box-shadow: 0 0 0.6rem var(--led);
+  animation: link-led 0.45s ease-in-out 0.3s 4 alternate;
+}
+
+@keyframes link-led {
+  to {
+    opacity: 0.2;
+    box-shadow: none;
+  }
+}
+
+header h1 {
+  grid-area: name;
+  font-size: clamp(2.2rem, 5.5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.header-role {
+  grid-area: role;
+  margin: 0.75rem 0 0;
+  max-width: 40rem;
+  font-size: 1.1rem;
+  color: #c7d3e3;
+}
+
+header nav {
+  grid-area: nav;
+  margin-top: 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+header nav ul {
   display: flex;
   flex-wrap: wrap;
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+header nav a {
+  display: inline-block;
+  padding: 1rem 0;
+  border-bottom: 3px solid transparent;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header nav a:hover {
+  border-bottom-color: var(--cable);
+}
+
+/* ---------- Secciones: ficha técnica, título a la izquierda ---------- */
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 1rem 1.5rem 5rem;
+}
+
+section {
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+}
+
+main > section:first-of-type {
+  border-top: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--label-width) repeat(6, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 0;
+}
+
+.row > * {
+  grid-column: 2 / -1;
 }
 
 .row > h2 {
-  width: 100%;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  position: sticky;
+  top: 1.5rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 
-.col-1-3 {
-  width: 33.333%;
-  padding: 8px;
+.row > h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin-top: 0.75rem;
+  background-color: var(--cable);
 }
 
 .col-1-2 {
-  width: 50%;
-  padding: 8px;
+  grid-column: span 3;
+}
+
+.col-1-2:first-of-type {
+  grid-column: 2 / span 3;
+}
+
+.col-1-3 {
+  grid-column: span 2;
+}
+
+.col-1-3:first-of-type {
+  grid-column: 2 / span 2;
+}
+
+section p {
+  margin: 0 0 1rem;
+  max-width: 38rem;
+}
+
+/* ---------- Perfil ---------- */
+
+#about {
+  grid-column: 1 / -1;
+}
+
+#about .col-1-2:first-of-type p {
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+#about .highlight {
+  font-weight: 700;
+  color: var(--cable-dark);
+  box-shadow: inset 0 -0.45em 0 rgba(242, 169, 0, 0.35);
+}
+
+.primary-btn,
+#toggle-details,
+.gallery-controls button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .primary-btn {
-  display: inline-block;
-  background: #FFCCD5;
-  color: #1e1e2e;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-weight: bold;
+  margin: 0.5rem 0.75rem 0.5rem 0;
+  background-color: var(--cable);
+  border: 2px solid var(--cable);
+  color: #ffffff;
   text-decoration: none;
 }
 
 .primary-btn:hover {
-  background: #ff99ad;
+  background-color: var(--cable-dark);
+  border-color: var(--cable-dark);
 }
 
-#about {
-  background-image:
-    linear-gradient(rgba(30, 30, 46, 0.85), rgba(30, 30, 46, 0.65)),
-    url("/publico/img/muestras/banner.svg");
-  background-size: cover;
-  color: #FFFFFF;
+#toggle-details,
+.gallery-controls button {
+  background-color: transparent;
+  border: 2px solid var(--ink);
+  color: var(--ink);
 }
 
-#about .highlight {
-  color: #D5FF57;
+#toggle-details:hover,
+.gallery-controls button:hover {
+  background-color: var(--ink);
+  color: #ffffff;
 }
 
-.contact-float {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 20px;
-  background: #D5FF57;
-  color: #1e1e2e;
-  font-weight: bold;
-  text-decoration: none;
-  border-radius: 22px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+.details {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.25rem 1rem 2.25rem;
+  background-color: var(--surface);
+  border-left: 4px solid var(--led);
 }
-#about {
-  grid-column: 1 / -1;
-}
+
+/* ---------- Proyectos ---------- */
 
 #projects {
   grid-column: 1 / -1;
 }
-.gallery-controls button {
- min-height: 44px;}
-#skills gallery {
-width: 100%; }
+
+#projects article {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.25rem;
+  border-top: 4px solid var(--ink);
+}
+
+#projects article img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 400 / 260;
+  margin-bottom: 1.25rem;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+#projects h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+}
+
+#projects article p {
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Listas: experiencia, educación, habilidades ---------- */
+
+#experiences ul,
+#education ul,
+#skills ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  max-width: 42rem;
+}
+
+#experiences li,
+#education li,
+#skills li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.35rem;
+}
+
+#experiences li::marker,
+#education li::marker {
+  content: "■  ";
+  color: var(--cable);
+  font-size: 0.8em;
+}
+
+#skills ol {
+  grid-column: 2 / span 3;
+}
+
+#skills li::marker {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--cable);
+}
+
+/* ---------- Galería ---------- */
+
+#skills-gallery {
+  grid-column: span 3;
+  margin: 0;
+  padding: 1.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+#gallery-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background-color: var(--page);
+  border-radius: 0.5rem;
+}
+
+#image-counter {
+  margin: 0.75rem 0;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.gallery-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ---------- Cursos y certificaciones ---------- */
 
 #certifications {
   grid-column: 1 / -1;
+}
+
+#certifications ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#certifications li {
+  padding: 1.25rem 0 0 1.25rem;
+  border-left: 4px solid var(--cable);
+}
+
+#certifications h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+#certifications p {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+#certifications time {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--cable-dark);
+}
+
+/* ---------- Contacto ---------- */
+
+.contact-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  background-color: var(--cable);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(20, 33, 61, 0.3);
+}
+
+.contact-float:hover {
+  background-color: var(--cable-dark);
+}
+
+footer {
+  padding: 3rem max(1.5rem, calc((100% - var(--content-max)) / 2)) 2.5rem;
+  background-color: var(--ink);
+  color: #c7d3e3;
+}
+
+.footer-title {
+  margin-bottom: 1.25rem;
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.5rem;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-links a:hover {
+  border-color: var(--cable);
+  background-color: var(--cable);
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Pantallas medianas y celulares ---------- */
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .row > *,
+  .row > h2,
+  .col-1-2,
+  .col-1-2:first-of-type,
+  .col-1-3,
+  .col-1-3:first-of-type,
+  #skills ol,
+  #skills-gallery {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .row > h2 {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+
+  #projects article,
+  #skills-gallery {
+    margin-bottom: 2rem;
+  }
+
+  #certifications ul {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "photo"
+      "status"
+      "name"
+      "role"
+      "nav";
+    padding-top: 2.5rem;
+  }
+
+  #foto {
+    width: 7rem;
+    height: 7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  header nav ul {
+    gap: 0 1.25rem;
+  }
+
+  section {
+    padding: 2.25rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .top-bar .highlight::before {
+    animation: none;
+  }
 }

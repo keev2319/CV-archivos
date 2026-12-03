@@ -4,9 +4,9 @@ const imageCounter = document.getElementById('image-counter');
 const prevButton = document.getElementById('prev-image');
 const nextButton = document.getElementById('next-image');
 const images = [
-  { src: '/publico/img/muestras/article-html.svg', alt: 'HTML: dos corchetes angulares sobre fondo verde' },
-  { src: '/publico/img/muestras/article-flexbox.svg', alt: 'CSS con flexbox: tres cajas acomodadas en una fila' },
-  { src: '/publico/img/muestras/article-accessibility.svg', alt: 'Accesibilidad: un botón con el contorno de foco marcado' }
+  { src: 'img/redes.svg', alt: 'Redes: un router conectado a un switch y tres computadoras' },
+  { src: 'img/bases-de-datos.svg', alt: 'Bases de datos: un servidor de datos junto a una tabla con un registro resaltado' },
+  { src: 'img/automatizacion.svg', alt: 'Automatización: un formulario pasa por un engrane y termina en una palomita' }
 ];
 let current = 0;
 
@@ -24,6 +24,9 @@ function showImage(index) {
 }
 
 showImage(0);
+prevButton.addEventListener('click', () => {
+  showImage(current - 1);
+});
 nextButton.addEventListener('click', () => {
   showImage(current + 1);
 });
