@@ -29,3 +29,10 @@ Hice esta práctica con Claude como agente en lugar de opencode: Claude aplicó 
 - **Qué falla:** `.top-bar p` pinta el texto de #A8A29A sobre el fondo #EAE6DC de `.top-bar`: 2.03:1.
 - **Por qué:** Es texto chico (14 px), así que necesita 4.5:1 como mínimo.
 - **Cómo la corregí:** Le pedí a Claude un color que llegara a 4.5:1 sobre #EAE6DC sin tocar nada más. Propuso #5C564D y lo medí: 5.82:1. Su `git diff` cambió un solo renglón.
+## Lo que encontró opencode
+
+No usé opencode: esta revisión se la pedí a Claude sin que cambiara nada, con los cuatro principios del paso 9 (jerarquía, tipografía de 1.4 a 1.6, espacio de 8 en 8 y contraste de 4.5:1). Esto señaló:
+
+- **El texto «En busca de oportunidades laborales» seguía sin contraste.** Aunque corregí la línea 21 de generated.css, en css/styles.css, línea 108, `.top-bar .highlight` pone `color: #ffffff` y es más específica que `.top-bar p`, así que gana: blanco sobre #EAE6DC da 1.25:1. **Tenía razón.** Lo corregí en su propio commit quitando ese color; ahora el texto toma #5C564D y mide 5.82:1.
+- **generated.css cambia el padding del header (24px 16px) y de las secciones (24px).** Pasa por encima de los de styles.css, pero los dos valores están en la escala de 8 en 8. Es un cambio de diseño, no una falla de espacio. **No era falla.**
+- **Familias tipográficas:** dos, Archivo y Nunito Sans. Cumple.
