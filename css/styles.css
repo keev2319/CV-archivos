@@ -130,3 +130,7 @@ img {
  min-height: 44px;}
 #skills gallery {
 width: 100%; }
+
+#certifications {
+  grid-column: 1 / -1;
+}
